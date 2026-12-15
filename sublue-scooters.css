@@ -3906,19 +3906,105 @@ textarea:focus-visible {
         min-height: 434px;
         margin: 0 auto 64px;
         padding: 20px 19px;
-        border-radius: 19px;
-        background: #d9d9d944;
-        backdrop-filter: blur(12px);
+        border-color: #fff3;
+        border-radius: 16px;
+        background: #d9d9d933;
+        box-shadow: inset 0 0 4px #ffffff1a;
+        backdrop-filter: blur(40px);
     }
 
-    .contact-form-wrap h2 { margin-bottom: 24px; font-size: 24px; line-height: 26px; }
-    .contact-form { gap: 12px; }
-    .form-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    .contact-form input:not([type="checkbox"]) { min-height: 44px; padding: 10px 13px; }
-    .contact-form textarea { min-height: 86px; padding: 10px 13px; }
-    .consent { min-height: 30px; margin: 11px 0; font-size: 11px; line-height: 15px; }
+    .contact-form-wrap h2 {
+        margin-bottom: 24px;
+        font-size: 24px;
+        line-height: 26px;
+    }
+
+    .contact-form {
+        gap: 0;
+    }
+
+    .form-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .contact-form input:not([type="checkbox"]),
+    .contact-form textarea {
+        min-height: 44px;
+        padding: 11px 14px;
+        border-radius: 12px;
+        font-size: 12px;
+        line-height: 16px;
+    }
+
+    .contact-form textarea {
+        min-height: 86px;
+    }
+
+    .contact-form ::placeholder {
+        color: #0008;
+        opacity: 1;
+    }
+
+    .phone-field {
+        gap: 8px;
+        padding-left: 15px;
+        border-radius: 12px;
+    }
+
+    .phone-flag {
+        width: 22px;
+        height: 14.4px;
+        box-shadow: 0 2px 4px #0003;
+    }
+
+    .consent {
+        min-height: 30px;
+        justify-content: flex-start;
+        gap: 10px;
+        margin: 24px 0;
+        color: #ffffffb3;
+        font-size: 11px;
+        line-height: 15px;
+        text-align: left;
+    }
+
+    .consent input {
+        width: 17px;
+        height: 17px;
+        flex: 0 0 17px;
+        display: grid;
+        place-items: center;
+        margin: 0;
+        appearance: none;
+        border: 1px solid #fff3;
+        border-radius: 4px;
+        background: #d9d9d933;
+        cursor: pointer;
+    }
+
+    .consent input:checked::before {
+        content: "";
+        width: 10px;
+        height: 5px;
+        border: solid #fff;
+        border-width: 0 0 1.5px 1.5px;
+        transform: translateY(-1px) rotate(-45deg);
+    }
+
+    .contact-form > .button {
+        width: 100%;
+        color: #1f1f1f;
+    }
+
+    .contact-form > .button .button__arrow {
+        background-color: var(--blue-strong);
+    }
+
     .form-status:empty { display: none; }
-    .form-status { color: #fff; }
+    .form-status { margin-top: 12px; color: #fff; }
+
 
     .site-footer {
         min-height: 1293px;
