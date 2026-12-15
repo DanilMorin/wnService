@@ -24,7 +24,7 @@ body {
     margin: 0;
     background: var(--surface);
     color: #24292c;
-    font-family: "Sublue Hoves", "Segoe UI", Arial, sans-serif;
+    font-family: "Sublue Hoves", Manrope, "Segoe UI", Arial, sans-serif;
     font-size: 16px;
     line-height: 1.5;
 }
@@ -932,8 +932,13 @@ textarea:focus-visible {
     display: none;
 }
 
-.callout-lines {
+.callout-lines,
+.mobile-break {
     display: none;
+}
+
+.navbow-display-card > picture {
+    display: contents;
 }
 
 .callout--compass {
@@ -1000,7 +1005,7 @@ textarea:focus-visible {
     background: linear-gradient(115deg, rgba(0,35,53,.95), rgba(0,25,40,.75)), url("assets/sublue/navbow-screen.png") center / cover;
 }
 
-.navbow-display-card > img {
+.navbow-display-card > picture > img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -1583,6 +1588,14 @@ textarea:focus-visible {
 
 .back-to-top:hover {
     background: rgba(255,255,255,.28);
+}
+
+@font-face {
+    font-family: Manrope;
+    src: url("assets/sublue/fonts/manrope-variable.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
 }
 
 @font-face {
@@ -2350,7 +2363,7 @@ textarea:focus-visible {
         height: 122px;
     }
 
-    .callout-lines {
+    .callout-lines:not(.callout-lines--mobile) {
         position: absolute;
         z-index: 1;
         inset: 0;
@@ -2407,7 +2420,7 @@ textarea:focus-visible {
         background: linear-gradient(336deg, #004974, #002033);
     }
 
-    .navbow-display-card > img {
+    .navbow-display-card > picture > img {
         inset: 0 0 0 auto;
         width: 65.36%;
         opacity: .85;
@@ -3195,7 +3208,7 @@ textarea:focus-visible {
         background: linear-gradient(336deg, #004974, #002033);
     }
 
-    .navbow-display-card > img {
+    .navbow-display-card > picture > img {
         inset: 0 0 0 auto;
         width: 70%;
         opacity: .8;
@@ -3524,9 +3537,24 @@ textarea:focus-visible {
     .product-wordmark {
         margin: 0 0 -4px;
         padding: 0;
-        font-size: clamp(42px, 13.4vw, 58px);
+        color: #c5e2ef;
+        font-size: clamp(48px, 17.333vw, 65px);
+        font-weight: 600;
+        white-space: nowrap;
         line-height: 56px;
         letter-spacing: 0;
+    }
+
+    .product-section--vapor .product-wordmark {
+        text-align: left;
+    }
+
+    .mobile-break {
+        display: initial;
+    }
+
+    .desktop-break {
+        display: none;
     }
 
     .feature-hero, .feature-hero--navbow { border-radius: 18px; }
@@ -3677,12 +3705,37 @@ textarea:focus-visible {
     .feature-split--reverse .feature-split__copy { min-height: 300px; }
 
     .depth-card { min-height: 399px; border-radius: 16px; }
-    .depth-card > img { content: url("assets/sublue/vapor-depth-mobile.png"); object-position: top center; }
-    .depth-card::after { background: linear-gradient(90deg, #002033d6 0%, #0020336b 82%); }
+    .depth-card > img {
+        content: url("assets/sublue/vapor-depth-mobile.png");
+        object-position: top right;
+    }
+
+    .depth-card::after {
+        background: linear-gradient(90deg, #002033df, #00203373 50%, transparent 100%);
+    }
     .depth-card__copy { width: auto; padding: 20px; }
     .depth-card__copy h3 { margin: 0 0 24px; }
-    .depth-card__copy h4 { margin: 10px 0 2px; font-size: 16px; line-height: 20px; }
-    .depth-card__copy p { font-size: 14px; line-height: 19px; }
+    .depth-card__copy h4 {
+        margin: 16px 0 8px;
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 22px;
+    }
+
+    .depth-card__copy h3 + p {
+        font-size: 14px;
+        line-height: 19px;
+    }
+
+    .depth-card__copy h3 + p + h4 {
+        margin-top: 10px;
+    }
+
+    .depth-card__copy p {
+        color: #afc7d3;
+        font-size: 13px;
+        line-height: 18px;
+    }
 
     .feature-split--compact { gap: 12px; background: transparent; }
     .feature-split--compact > img, .feature-split--compact .feature-split__copy { border-radius: 16px; }
@@ -3691,7 +3744,39 @@ textarea:focus-visible {
     .feature-split--compact .big-blue + small { margin-bottom: 10px; }
     .feature-split--compact .text-blue { margin-bottom: 0; }
 
+    .product-section--vapor .feature-split--compact .big-blue + small {
+        margin-bottom: 16px;
+    }
+
+    .product-section--vapor .feature-split--compact .text-blue {
+        margin: 0 0 16px;
+        color: var(--blue-strong);
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 26px;
+    }
+
+    .product-section--vapor .feature-split--compact small {
+        margin-top: 0;
+        font-size: 13px;
+        line-height: 18px;
+    }
+
+    .product-section--vapor .feature-split--compact .big-blue {
+        margin: 0 0 16px;
+        line-height: 38px;
+    }
+
     .feature-hero--navbow { min-height: 760px; }
+
+    .feature-hero--navbow .radar-rings {
+        inset: 0;
+        background: repeating-radial-gradient(circle at 50% 38%, transparent 0 42px, #7cc2e52e 44px 45px, transparent 47px 48px);
+    }
+
+    .navbow-intro .callout {
+        max-width: min(250px, 100%);
+    }
     .navbow-intro h3 { margin-bottom: 18px; }
     .navbow-hero-product {
         top: 160px;
@@ -3702,25 +3787,35 @@ textarea:focus-visible {
         mix-blend-mode: normal;
     }
 
-    .callout { max-width: 210px; gap: 4px; }
-    .callout strong { font-size: 15px; line-height: 19px; }
-    .callout span { font-size: 13px; line-height: 17px; }
+    .callout { max-width: 210px; gap: 8px; }
+    .callout strong { font-size: 18px; line-height: 22px; }
+    .callout span { color: #afc7d3; font-size: 13px; line-height: 18px; }
+
+    .callout-lines--mobile {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: block;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
 
     .callout--compass {
         top: 413px;
-        right: 20px;
+        right: max(58px, 19.15%);
         bottom: auto;
-        width: min(154px, 48%);
+        width: min(185px, 58%);
         padding: 0;
         max-width: none;
         text-align: right;
     }
 
     .callout--compass img {
-        top: -51px;
-        right: 0;
-        width: 24px;
-        height: 50px;
+        top: 0;
+        right: -42px;
+        width: 29px;
+        height: 62px;
     }
 
     .callout--camera {
@@ -3750,23 +3845,45 @@ textarea:focus-visible {
     .photo-caption h3 { margin-bottom: 10px; font-size: 24px; line-height: 26px; }
     .photo-caption p { font-size: 14px; line-height: 19px; }
     .navbow-side { grid-template-rows: minmax(168px, auto) minmax(435px, auto); }
-    .navbow-side .info-tile { min-height: 168px; padding-block: 19px; }
+    .navbow-side .info-tile {
+        min-height: 168px;
+        justify-content: flex-start;
+        padding: 24px 20px;
+        background: linear-gradient(180deg, #ddeef8, #ddeef800);
+    }
+
+    .navbow-side .info-tile__number {
+        line-height: 38px;
+    }
+
+    .navbow-side .info-tile h3 {
+        margin: 12px 0;
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 22px;
+    }
+
+    .navbow-side .info-tile p {
+        font-size: 13px;
+        line-height: 18px;
+    }
 
     .navbow-display-card {
         min-height: 435px;
-        background: linear-gradient(336deg, #004974, #002033);
+        background: linear-gradient(315deg, #002033 58%, #003653);
     }
 
-    .navbow-display-card > img {
+    .navbow-display-card > picture > img {
         inset: auto 0 0;
-        height: 230px;
-        opacity: .9;
+        height: 314px;
+        opacity: 1;
         object-fit: cover;
     }
 
     .navbow-display-card > div { inset: 24px 20px auto; }
-    .navbow-display-card h3 { margin-bottom: 12px; font-size: 23px; line-height: 26px; }
-    .navbow-display-card p { margin-bottom: 14px; font-size: 15px; line-height: 19px; }
+    .navbow-display-card h3 { margin-bottom: 16px; font-size: 18px; line-height: 22px; }
+    .navbow-display-card p { margin-bottom: 16px; color: #afc7d3; font-size: 13px; line-height: 18px; }
+    .navbow-display-card .button { width: 177px; }
 
     .feature-split--wide > img {
         grid-row: 1;
