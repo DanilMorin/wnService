@@ -1478,13 +1478,12 @@ textarea:focus-visible {
     margin: 0;
     padding-left: 20px;
     border-left: 1px solid rgba(255,255,255,.22);
-    color: #d6e4e9;
+    color: #fff;
     font-size: 13px;
 }
 
-.footer-contact-grid p strong,
-.footer-contact-grid p a {
-    color: #fff;
+.footer-contact-grid a[href^="tel:"] {
+    font-weight: 700;
 }
 
 .footer-main {
