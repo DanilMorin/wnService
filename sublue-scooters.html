@@ -32,9 +32,6 @@
                 <a class="brand" href="#top" aria-label="Вест Наутикал Сервис — на главную">
                     <img src="assets/sublue/wns-logo.png" alt="Вест Наутикал Сервис">
                 </a>
-                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-links" aria-label="Открыть меню">
-                    <span></span><span></span><span></span>
-                </button>
                 <div class="nav-links" id="primary-links">
                     <a href="#manufacturer">О компании</a>
                     <a href="#scenarios">Услуги</a>
@@ -43,7 +40,12 @@
                     <a href="#gallery">Наши работы</a>
                     <a href="#contact">Контакты</a>
                 </div>
-                <a class="button button--outline nav-cta" href="#contact">Оставить заявку <span class="button__arrow" aria-hidden="true">↗</span></a>
+                <div class="nav-actions">
+                    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-links" aria-label="Открыть меню">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <a class="button button--outline nav-cta" href="#contact">Оставить заявку <span class="button__arrow" aria-hidden="true">↗</span></a>
+                </div>
             </nav>
 
             <div class="hero__content">
@@ -89,7 +91,7 @@
             </div>
             <div class="model-grid">
                 <article class="model-card">
-                    <a class="model-card__photo" href="#navbow" aria-label="Подробнее о NAVBOW+">
+                    <a class="model-card__photo model-card__photo--navbow" href="#navbow" aria-label="Подробнее о NAVBOW+">
                         <img src="assets/sublue/navbow-card.png" alt="Подводный скутер NAVBOW+">
                     </a>
                     <div class="model-card__body">
@@ -158,7 +160,9 @@
             </div>
 
             <article class="feature-split feature-split--reverse">
-                <img src="assets/sublue/vapor-cleaning.jpg" alt="Подключение подводного скутера к мобильному приложению">
+                <div class="feature-split__photo">
+                    <img src="assets/sublue/vapor-cleaning.jpg" alt="Подключение подводного скутера к мобильному приложению">
+                </div>
                 <div class="feature-split__copy feature-split__copy--pale">
                     <h3>Меньше забот после моря.<br>Больше времени для себя.</h3>
                     <strong class="text-blue">Умный уход за вашим подводным скутером</strong>
@@ -408,10 +412,17 @@
                 </div>
                 <div class="footer-bottom">
                     <div><a href="#privacy" id="privacy">Политика конфиденциальности</a><a href="#privacy">Политика обработки персональных данных</a></div>
-                    <a class="back-to-top" href="#top" aria-label="Наверх">↑</a>
                 </div>
             </footer>
         </section>
     </main>
+    <div class="page-actions">
+        <a class="call-on-phone" href="tel:+74994330893" aria-label="Позвонить по номеру +7 (499) 433-08-93"></a>
+        <a class="back-to-top" href="#top" aria-label="Наверх">
+            <svg viewBox="0 0 78 78" aria-hidden="true" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M30.5 36.5 39 29l8.5 7.5M39 29v20"/>
+            </svg>
+        </a>
+    </div>
 </body>
 </html>
