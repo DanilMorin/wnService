@@ -90,6 +90,12 @@ textarea:focus-visible {
 
 .utility-group {
     display: contents;
+    font-family: "WNS Hoves", Manrope, sans-serif;
+    font-weight: 300;
+}
+
+.utility-group .utility-item:first-child {
+    font-weight: 500;
 }
 
 .utility-icon img,
@@ -232,6 +238,8 @@ textarea:focus-visible {
 }
 
 .button {
+    appearance: none;
+    min-inline-size: max-content;
     min-height: 48px;
     padding: 5px 6px 5px 16px;
     display: inline-flex;
@@ -290,6 +298,10 @@ textarea:focus-visible {
 
 .button--outline-blue .button__arrow {
     background: var(--blue-strong);
+}
+
+.nav-actions {
+    display: contents;
 }
 
 .nav-cta {
@@ -489,7 +501,8 @@ textarea:focus-visible {
 }
 
 .model-card__photo {
-    height: 300px;
+    position: relative;
+    aspect-ratio: 453 / 220;
     overflow: hidden;
     display: grid;
     place-items: center;
@@ -500,8 +513,20 @@ textarea:focus-visible {
 .model-card__photo img {
     width: 100%;
     height: 100%;
+    min-height: 0;
     object-fit: contain;
     transition: transform .35s ease;
+}
+
+.model-card__photo--navbow img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 104%;
+    max-width: none;
+    height: auto;
+    /* Center the scooter, accounting for the transparent padding in the PNG. */
+    translate: -50% -46.4%;
 }
 
 .model-card__photo:hover img {
@@ -534,12 +559,14 @@ textarea:focus-visible {
 .model-card__actions {
     margin-top: 28px;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 24px;
 }
 
 .text-link {
     display: inline-flex;
+    padding-inline-end: 5px;
     align-items: center;
     gap: 10px;
     color: #26333a;
@@ -549,6 +576,7 @@ textarea:focus-visible {
 .text-link span {
     width: 36px;
     height: 36px;
+    flex: none;
     display: grid;
     place-items: center;
     border-radius: 50%;
@@ -724,8 +752,24 @@ textarea:focus-visible {
     grid-template-columns: 1fr 1fr;
 }
 
-.feature-split--reverse > img {
+.feature-split__photo {
+    position: relative;
+    min-height: 340px;
+    overflow: hidden;
     order: 2;
+}
+
+.feature-split__photo > img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: auto;
+    min-width: 153%;
+    max-width: none;
+    height: 153%;
+    object-fit: cover;
+    object-position: left top;
+    translate: -21.13% -8.8%;
 }
 
 .feature-split__copy--pale {
@@ -1613,20 +1657,72 @@ textarea:focus-visible {
     font-weight: 600;
 }
 
-.back-to-top {
-    width: 62px;
-    height: 62px;
+.page-actions {
+    position: fixed;
+    right: 71px;
+    bottom: 70px;
+    z-index: 100;
     display: grid;
-    place-items: center;
-    border: 1px solid rgba(255,255,255,.55);
-    border-radius: 50%;
-    background: rgba(255,255,255,.16);
-    font-size: 30px;
-    transition: background .2s ease;
+    justify-items: center;
+    gap: 22px;
+    pointer-events: none;
 }
 
-.back-to-top:hover {
-    background: rgba(255,255,255,.28);
+.page-actions a {
+    display: grid;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    pointer-events: auto;
+    transition: transform .3s ease;
+}
+
+.page-actions .call-on-phone {
+    background: white url("assets/sublue/phone-icon.svg") center / contain no-repeat;
+    border: 1px solid #1c75a8;
+}
+
+.page-actions .back-to-top {
+    width: 78px;
+    height: 78px;
+    background: rgba(187, 180, 180, .4);
+    box-shadow: inset 0 0 0 1.7px #fff3;
+}
+
+.back-to-top svg {
+    width: 100%;
+    height: 100%;
+}
+
+.page-actions a:is(:hover, :focus-visible) {
+    transform: scale(1.1);
+}
+
+@media (max-width: 1100px) {
+    .page-actions {
+        right: max(20px, env(safe-area-inset-right));
+        bottom: max(25px, env(safe-area-inset-bottom));
+        gap: 15px;
+    }
+
+    .page-actions .back-to-top {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+@font-face {
+    font-family: "WNS Hoves";
+    src: url("assets/sublue/fonts/TT-Hoves-Pro-Trial-Light.woff") format("woff");
+    font-weight: 300;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "WNS Hoves";
+    src: url("assets/sublue/fonts/TT-Hoves-Pro-Trial-Medium.woff") format("woff");
+    font-weight: 500;
+    font-display: swap;
 }
 
 @font-face {
@@ -1749,7 +1845,7 @@ textarea:focus-visible {
         min-height: 48px;
         padding-right: 3px;
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 216px;
+        grid-template-columns: minmax(max-content, 1fr) minmax(max-content, 1fr) 216px;
         column-gap: 30px;
     }
 
@@ -1817,13 +1913,20 @@ textarea:focus-visible {
         white-space: nowrap;
     }
 
+    .nav-actions {
+        display: flex;
+        align-items: center;
+        justify-self: end;
+        gap: 8px;
+    }
+
     .main-nav .menu-toggle {
-        position: absolute;
+        position: relative;
         z-index: 4;
-        top: 12px;
-        right: 174px;
+        order: 0;
         width: 56px;
         height: 56px;
+        flex-basis: 56px;
         gap: 2px;
     }
 
@@ -1853,12 +1956,8 @@ textarea:focus-visible {
     }
 
     .nav-cta {
-        position: absolute;
-        top: 12px;
-        right: 0;
         width: 166px;
         min-height: 56px;
-        justify-self: end;
     }
 
     .hero__content {
@@ -1991,23 +2090,7 @@ textarea:focus-visible {
     }
 
     .model-card__photo {
-        position: relative;
-        height: 298px;
         border-radius: 14px;
-    }
-
-    .model-card__photo img {
-        min-height: 0;
-    }
-
-    .model-card__photo img[src$="navbow-card.png"] {
-        position: absolute;
-        top: -12px;
-        left: 50%;
-        width: 102%;
-        max-width: none;
-        height: auto;
-        translate: -50% 0;
     }
 
     .model-card__body {
@@ -2290,14 +2373,8 @@ textarea:focus-visible {
         background: #dceef8;
     }
 
-    .feature-split--reverse > img {
-        position: absolute;
-        top: -59px;
-        left: -4.8%;
-        width: 54.8%;
-        max-width: none;
-        height: 679px;
-        clip-path: inset(0 0 0 8.76%);
+    .feature-split--reverse > .feature-split__photo {
+        grid-area: 1 / 1;
     }
 
     .feature-split--reverse .feature-split__copy {
@@ -2575,7 +2652,7 @@ textarea:focus-visible {
     }
 
     .comparison-actions .button {
-        min-width: 257px;
+        width: 257px;
     }
 
     .comparison-actions .button:first-child {
@@ -2878,10 +2955,6 @@ textarea:focus-visible {
         pointer-events: auto;
     }
 
-    .back-to-top {
-        width: 78px;
-        height: 78px;
-    }
 }
 
 .navbow-display-card .desktop-break {
@@ -2896,6 +2969,19 @@ textarea:focus-visible {
 }
 
 @media (1101px <= width <= 1280px) {
+    .feature-split--reverse {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .feature-split--reverse > .feature-split__photo {
+        min-height: 0;
+        aspect-ratio: 847 / 536;
+    }
+
+    .feature-split--reverse .feature-split__copy {
+        grid-column: 1;
+    }
+
     .main-nav {
         margin-inline: 24px;
         grid-template-columns: 134px auto 1fr;
@@ -2909,10 +2995,6 @@ textarea:focus-visible {
     .main-nav .nav-links {
         gap: 12px;
         font-size: 13px;
-    }
-
-    .main-nav .menu-toggle {
-        right: 150px;
     }
 
     .nav-cta {
@@ -3075,10 +3157,6 @@ textarea:focus-visible {
         gap: 16px;
     }
 
-    .model-card__photo {
-        height: clamp(175px, 26vw, 275px);
-    }
-
     .model-card__body {
         padding: 16px 12px;
     }
@@ -3192,7 +3270,13 @@ textarea:focus-visible {
         background: transparent;
     }
 
-    .feature-split--reverse > img {
+    .feature-split--reverse {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .feature-split--reverse > .feature-split__photo {
+        min-height: 0;
+        aspect-ratio: 847 / 536;
         order: 0;
     }
 
@@ -3494,7 +3578,6 @@ textarea:focus-visible {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .feature-split--reverse > img,
     .feature-split--wide > img {
         height: 300px;
         min-height: 0;
@@ -3661,7 +3744,7 @@ textarea:focus-visible {
         border-radius: 18px;
     }
 
-    .model-card__photo { height: 200px; border-radius: 14px; }
+    .model-card__photo { border-radius: 14px; }
     .model-card__body { padding: 14px 12px 12px; }
     .model-card h3 { font-size: 28px; line-height: 30px; }
     .model-card__body > p { margin-top: 8px; font-size: 14px; line-height: 18px; }
@@ -3673,7 +3756,7 @@ textarea:focus-visible {
     }
 
     .model-card__actions .button { width: 148px; }
-    .text-link { padding-inline: 10px 0; gap: 8px; font-size: 12px; }
+    .text-link { padding-inline: 10px 5px; gap: 8px; font-size: 12px; }
 
     .product-wordmark {
         margin: 0 0 -4px;
@@ -3848,7 +3931,7 @@ textarea:focus-visible {
     .feature-photo { min-height: 0; height: 190px; border-radius: 16px; }
 
     .feature-split--reverse { min-height: 526px; }
-    .feature-split--reverse > img { height: 226px; order: 0; }
+    .feature-split--reverse > .feature-split__photo { min-height: 0; aspect-ratio: 847 / 536; order: 0; }
     .feature-split--reverse .feature-split__copy { min-height: 300px; }
 
     .depth-card { min-height: 399px; border-radius: 16px; }
@@ -4291,8 +4374,7 @@ textarea:focus-visible {
             "legal-label legal-label"
             "legal legal"
             "copyright copyright"
-            "policies policies"
-            "top top";
+            "policies policies";
     }
 
     .site-footer > .tag { grid-area: tag; margin-bottom: 24px; }
@@ -4342,7 +4424,6 @@ textarea:focus-visible {
     .footer-legal > p { grid-area: legal; margin: 10px 0 24px; font-size: 12px; line-height: 15px; }
     .footer-legal > small { grid-area: copyright; font-size: 12px; line-height: 15px; }
     .footer-bottom > div { grid-area: policies; margin: 5px 0 24px; line-height: 15px; gap: 2px; }
-    .back-to-top { grid-area: top; width: 44px; height: 44px; }
 }
 
 @media (min-width: 1101px) {
