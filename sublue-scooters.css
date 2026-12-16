@@ -140,6 +140,15 @@ textarea:focus-visible {
     height: 13px;
 }
 
+.site-search:focus-within {
+    outline: 2px solid #667780;
+    outline-offset: 2px;
+}
+
+.site-search :focus-visible {
+    outline: none;
+}
+
 .site-search input {
     width: 100%;
     min-width: 0;
