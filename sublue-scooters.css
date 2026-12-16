@@ -78,71 +78,87 @@ textarea:focus-visible {
 }
 
 .utility-bar {
-    width: min(var(--page-width), calc(100% - 40px));
-    min-height: 52px;
+    width: calc(100% - 40px);
+    min-height: 50px;
     margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(max-content, calc(50% - 16px)) minmax(max-content, 1fr) 179px;
+    align-items: center;
+    font: 300 12px/1.2 "WNS Hoves", Manrope, sans-serif;
+    color: #141d23;
+}
+
+.utility-group,
+.utility-item,
+.site-search {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    font-size: 12px;
 }
 
 .utility-group {
-    display: contents;
-    font-family: "WNS Hoves", Manrope, sans-serif;
-    font-weight: 300;
-}
-
-.utility-group .utility-item:first-child {
-    font-weight: 500;
-}
-
-.utility-icon img,
-.site-search > img {
-    width: 18px;
-    height: 18px;
-    object-fit: contain;
-}
-
-.site-search > img {
-    width: 12px;
-    height: 12px;
+    gap: clamp(18px, 2.55vw, 40px);
 }
 
 .utility-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
+    gap: 15px;
     white-space: nowrap;
 }
 
-.utility-icon {
-    color: var(--blue);
-    font-size: 18px;
-    line-height: 1;
+.utility-item:first-child {
+    font-weight: 500;
+}
+
+.utility-item strong {
+    font-weight: 600;
+}
+
+.utility-icon img {
+    width: auto;
+    height: 17px;
 }
 
 .site-search {
-    min-width: 210px;
-    height: 30px;
-    padding: 0 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    border: 1px solid #e2e8ec;
+    height: 28px;
+    padding-inline: 12px;
+    gap: 10px;
+    border: 1px solid #e2e2e2;
     border-radius: 99px;
-    color: var(--blue-strong);
+}
+
+.site-search button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.site-search button img {
+    width: 13px;
+    height: 13px;
 }
 
 .site-search input {
     width: 100%;
     min-width: 0;
     border: 0;
-    outline: 0;
     background: transparent;
-    color: #24323a;
-    font-size: 12px;
+    color: inherit;
+    font: inherit;
+}
+
+@media (max-width: 1024px) {
+    .utility-bar {
+        width: calc(100% - 24px);
+        grid-template-columns: max-content minmax(max-content, 1fr) clamp(120px, 23vw, 179px);
+        gap: clamp(12px, 3vw, 40px);
+    }
+
+    .utility-group .utility-item:last-child {
+        display: none;
+    }
 }
 
 .hero {
@@ -1726,6 +1742,13 @@ textarea:focus-visible {
 }
 
 @font-face {
+    font-family: "WNS Hoves";
+    src: url("assets/sublue/fonts/TT-Hoves-Pro-Trial-DemiBold.woff") format("woff");
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
     font-family: Manrope;
     src: url("assets/sublue/fonts/manrope-variable.ttf") format("truetype");
     font-style: normal;
@@ -1822,7 +1845,6 @@ textarea:focus-visible {
     }
 
     .hero,
-    .utility-bar,
     .scenarios,
     .product-section {
         width: min(1400px, calc(100% - 40px));
@@ -1839,46 +1861,6 @@ textarea:focus-visible {
     .section,
     .product-section {
         padding: 0;
-    }
-
-    .utility-bar {
-        min-height: 48px;
-        padding-right: 3px;
-        display: grid;
-        grid-template-columns: minmax(max-content, 1fr) minmax(max-content, 1fr) 216px;
-        column-gap: 30px;
-    }
-
-    .utility-group {
-        display: flex;
-        align-items: center;
-        gap: clamp(12px, 2.8vw, 40px);
-    }
-
-    .utility-icon {
-        width: 18px;
-        height: 18px;
-        display: inline-grid;
-        place-items: center;
-    }
-
-    .utility-icon img {
-        max-height: 18px;
-    }
-
-    .site-search {
-        height: 28px;
-        min-width: 0;
-    }
-
-    .site-search img {
-        width: 12px;
-        height: 12px;
-    }
-
-    .site-search input {
-        font-size: 15px;
-        line-height: 20px;
     }
 
     .hero {
@@ -3039,28 +3021,11 @@ textarea:focus-visible {
         margin-top: 80px;
     }
 
-    .utility-bar,
     .hero,
     .section,
     .product-section,
     .contact {
         width: calc(100% - 2 * var(--tablet-gutter));
-    }
-
-    .utility-bar {
-        gap: 12px;
-        min-height: 44px;
-        font-size: 12px;
-    }
-
-    .utility-group:first-child .utility-item:last-child,
-    .utility-group:nth-child(2) .utility-item:last-child {
-        display: none;
-    }
-
-    .site-search {
-        width: 140px;
-        min-width: 0;
     }
 
     .hero {
@@ -4464,8 +4429,7 @@ textarea:focus-visible {
 }
 
 @media (min-width: 1600px) {
-    .hero,
-    .utility-bar {
+    .hero {
         width: calc(100% - 42px);
     }
 
