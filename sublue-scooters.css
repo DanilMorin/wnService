@@ -917,6 +917,16 @@ textarea:focus-visible {
     display: none;
 }
 
+.callout-lines {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: #d3ecf7;
+    pointer-events: none;
+}
+
 .callout-lines,
 .mobile-break {
     display: none;
@@ -2411,15 +2421,8 @@ textarea:focus-visible {
         height: 122px;
     }
 
-    .callout-lines:not(.callout-lines--mobile) {
-        position: absolute;
-        z-index: 1;
-        inset: 0;
-        width: 100%;
-        height: 100%;
+    .callout-lines:not(.callout-lines--mobile, .callout-lines--tablet) {
         display: block;
-        color: #d3ecf7;
-        pointer-events: none;
     }
 
     .callout--camera {
@@ -3224,6 +3227,10 @@ textarea:focus-visible {
         margin-bottom: 35px;
     }
 
+    .callout-lines--tablet {
+        display: block;
+    }
+
     .navbow-hero-product {
         inset: 23% auto auto 1%;
         width: 98%;
@@ -3351,18 +3358,96 @@ textarea:focus-visible {
         padding: 105px 28px 32px;
     }
 
+    .contact__backdrop {
+        height: clamp(680px, 85vw, 950px);
+        background:
+            linear-gradient(180deg, #ffffffe6, #063036b3 85%, #05343d),
+            url("assets/sublue/footer-yacht-optimized.jpg") center top / cover no-repeat;
+    }
+
     .contact-form-wrap {
-        width: min(650px, 100%);
+        width: min(966px, 100%);
         margin-bottom: 100px;
-        padding: 35px max(24px, 5vw);
+        padding: clamp(32px, 6vw, 60px) clamp(26px, 10vw, 116px);
+        border-color: #ffffff4d;
+        border-radius: clamp(20px, 3vw, 30px);
+        background: #d9d9d933;
+        backdrop-filter: blur(28px);
+    }
+
+    .contact-form-wrap h2 {
+        margin-bottom: clamp(52px, 11vw, 112px);
+        font-size: clamp(26px, 4.8vw, 52px);
+        letter-spacing: -.015em;
+    }
+
+    .contact-form,
+    .contact-form .form-row {
+        gap: clamp(12px, 1.8vw, 18px);
+    }
+
+    .contact-form .form-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contact-form input:not([type="checkbox"]),
+    .contact-form textarea {
+        min-height: clamp(48px, 7vw, 72px);
+        padding: 15px clamp(14px, 2.5vw, 26px);
+        border-radius: clamp(14px, 2vw, 20px);
+        font-size: clamp(13px, 1.75vw, 18px);
+    }
+
+    .contact-form textarea {
+        min-height: clamp(80px, 11.4vw, 115px);
+        padding-block-start: clamp(15px, 2.4vw, 24px);
+    }
+
+    .contact-form .phone-field {
+        gap: clamp(8px, 1.8vw, 18px);
+        padding-left: clamp(14px, 2.5vw, 26px);
+        border-radius: clamp(14px, 2vw, 20px);
+    }
+
+    .phone-field input {
+        min-width: 0;
+        padding-right: 6px;
+    }
+
+    .phone-flag {
+        width: clamp(25px, 3.8vw, 38px);
+        height: clamp(16px, 2.4vw, 24px);
+        box-shadow: 0 2px 4px #0003;
+    }
+
+    .consent {
+        align-items: center;
+        gap: clamp(8px, 1.6vw, 16px);
+        margin: 8px 0 16px;
+        color: #ffffffcf;
+        font-size: clamp(11px, 1.4vw, 15px);
+        line-height: 1.4;
+        text-align: left;
+    }
+
+    .contact-form > .button {
+        width: clamp(175px, 23vw, 232px);
+        min-height: clamp(48px, 6.2vw, 62px);
+        font-size: clamp(13px, 1.7vw, 17px);
+    }
+
+    .contact-form > .button .button__arrow {
+        width: clamp(36px, 4.7vw, 47px);
+        height: clamp(36px, 4.7vw, 47px);
+        flex-basis: clamp(36px, 4.7vw, 47px);
+    }
+
+    .form-status {
+        color: #fff;
     }
 
     .form-status:empty {
         display: none;
-    }
-
-    .consent {
-        color: #183239;
     }
 
     .footer-contact-grid,
@@ -3377,6 +3462,13 @@ textarea:focus-visible {
     .footer-phone > a {
         max-width: 100%;
         overflow-wrap: anywhere;
+    }
+
+    .footer-social img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: none;
     }
 }
 
@@ -3850,13 +3942,8 @@ textarea:focus-visible {
     .callout span { color: #afc7d3; font-size: 13px; line-height: 18px; }
 
     .callout-lines--mobile {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
         display: block;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
+        color: inherit;
     }
 
     .callout--compass {
