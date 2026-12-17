@@ -1771,6 +1771,14 @@ textarea:focus-visible {
     font-weight: 500;
 }
 
+@font-face {
+    font-family: "Sublue Banner Text";
+    src: local("TT Hoves Pro Regular"), local("TT Hoves Pro Trial Regular"), local("TT-Hoves-Pro-Trial-Regular"),
+        url("assets/sublue/fonts/TT-Hoves-Pro-Trial-Light.woff") format("woff");
+    font-weight: 400;
+    font-display: swap;
+}
+
 .scenario-card,
 .gallery-card,
 .product-section,
@@ -4491,6 +4499,13 @@ textarea:focus-visible {
     max-width: 882px;
     margin: 0 auto clamp(32px, 5.56vw, 80px);
     text-align: center;
+}
+
+.sublue-promo__eyebrow,
+.sublue-promo__badge,
+.sublue-promo__copy,
+.sublue-promo__link {
+    font-family: "Sublue Banner Text", var(--font7);
 }
 
 .sublue-promo__eyebrow,
