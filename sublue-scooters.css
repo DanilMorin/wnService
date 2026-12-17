@@ -9,6 +9,7 @@
     --muted: #343e43;
     --white: #f8fbfd;
     --page-width: 1440px;
+    --hero-inset: 50px;
     --font8: "Sublue Hoves", Manrope, "Segoe UI", Arial, sans-serif;
 }
 
@@ -328,7 +329,7 @@ textarea:focus-visible {
 
 .hero__content {
     width: min(620px, calc(100% - 100px));
-    padding: 90px 0 70px 50px;
+    padding: 90px 0 70px var(--hero-inset);
 }
 
 .breadcrumbs {
@@ -1846,6 +1847,7 @@ textarea:focus-visible {
     }
 
     .hero,
+    .sublue-promo,
     .scenarios,
     .product-section {
         width: min(1400px, calc(100% - 40px));
@@ -1946,7 +1948,7 @@ textarea:focus-visible {
     .hero__content {
         position: absolute;
         top: 212px;
-        left: 50px;
+        left: var(--hero-inset);
         width: 620px;
         padding: 0;
     }
@@ -3012,6 +3014,7 @@ textarea:focus-visible {
 @media (601px <= width <= 1100px) {
     :root {
         --tablet-gutter: clamp(16px, 3.125vw, 32px);
+        --hero-inset: 28px;
     }
 
     main {
@@ -3023,6 +3026,7 @@ textarea:focus-visible {
     }
 
     .hero,
+    .sublue-promo,
     .section,
     .product-section,
     .contact {
@@ -3063,7 +3067,7 @@ textarea:focus-visible {
 
     .hero__content {
         width: min(600px, 100%);
-        padding: 90px 28px 50px;
+        padding: 90px var(--hero-inset) 50px;
     }
 
     .hero h1 {
@@ -3559,6 +3563,8 @@ textarea:focus-visible {
 }
 
 @media (max-width: 600px) {
+    :root { --hero-inset: 20px; }
+
     body { font-size: 15px; }
     main { display: flow-root; }
     main > section:not([hidden]) { margin-top: 60px; }
@@ -3573,8 +3579,12 @@ textarea:focus-visible {
     .site-header { padding-block: 8px; }
     .utility-bar, .nav-cta { display: none; }
 
-    .hero {
+    .hero,
+    .sublue-promo {
         width: calc(100% - 16px);
+    }
+
+    .hero {
         min-height: 613px;
         margin: 0 auto;
         border-radius: 22px;
@@ -3603,7 +3613,7 @@ textarea:focus-visible {
     .hero__content {
         position: relative;
         width: auto;
-        margin: 224px 20px 24px;
+        margin: 224px var(--hero-inset) 24px;
         padding: 0;
     }
 
@@ -4430,8 +4440,13 @@ textarea:focus-visible {
 }
 
 @media (min-width: 1600px) {
-    .hero {
+    .hero,
+    .sublue-promo {
         width: calc(100% - 42px);
+    }
+
+    .sublue-promo__banner {
+        aspect-ratio: 1400 / 448;
     }
 
     .hero {
@@ -4462,5 +4477,314 @@ textarea:focus-visible {
     *::after {
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
+    }
+}
+
+.sublue-promo {
+    margin-inline: auto;
+    padding-block: 19px 40px;
+    font-family: "Sublue Hoves", "WNS Hoves", Manrope, sans-serif;
+}
+
+.sublue-promo__intro {
+    max-width: 882px;
+    margin: 0 auto clamp(32px, 5.56vw, 80px);
+    text-align: center;
+}
+
+.sublue-promo__eyebrow,
+.sublue-promo__badge,
+.sublue-promo__link {
+    width: fit-content;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+}
+
+.sublue-promo__eyebrow {
+    display: grid;
+    min-height: 48px;
+    margin-inline: auto;
+    padding: 10px 15px;
+    place-items: center;
+    border: 1px solid #0000001a;
+    border-radius: 50px;
+    color: #1f1f1f;
+}
+
+.sublue-promo__title {
+    margin: 30px 0 28px;
+    color: #1f1f1f;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -.015em;
+}
+
+.sublue-promo__title span {
+    color: var(--blue);
+}
+
+.sublue-promo__lead {
+    margin: 0;
+    color: #000;
+    font-size: clamp(16px, 2.4vw, 24px);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -.005em;
+}
+
+.sublue-promo__banner {
+    --banner-shade: linear-gradient(90deg, #00141fde, #00141f80 53%, #00141f05);
+    --banner-position: center 65.5%;
+    --banner-size: cover;
+    min-height: 448px;
+    padding: clamp(24px, 5vw, 50px) var(--hero-inset);
+    border-radius: 20px;
+    background:
+        var(--banner-shade),
+        #00141f url("assets/sublue/promo-underwater.png") var(--banner-position) / var(--banner-size) no-repeat;
+    color: var(--surface);
+}
+
+.sublue-promo__content {
+    display: flex;
+    max-width: 620px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.sublue-promo__badge {
+    padding: 5px 10px;
+    border-radius: 15px;
+    background-color: #d9d9d980;
+    backdrop-filter: blur(6.45px);
+}
+
+.sublue-promo__logo {
+    width: min(342px, 100%);
+}
+
+.sublue-promo__logo img {
+    width: 100%;
+    height: auto;
+}
+
+.sublue-promo__copy {
+    margin: 0;
+    font-size: clamp(17px, 2vw, 20px);
+    line-height: 1.4;
+}
+
+.sublue-promo__link {
+    min-inline-size: 0;
+    max-width: 100%;
+    gap: 10px;
+    padding: 6px 6px 6px 15px;
+    border: 0;
+    background-color: var(--surface);
+    color: #1f1f1f;
+    white-space: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sublue-promo__link:active {
+        transform: scale(.98);
+    }
+}
+
+@media (max-width: 600px) {
+    .sublue-promo {
+        padding-block: 20px 32px;
+    }
+
+    .sublue-promo__intro {
+        margin-bottom: 52px;
+    }
+
+    .sublue-promo__eyebrow,
+    .sublue-promo__badge,
+    .sublue-promo__link {
+        font-size: 12px;
+        line-height: 16px;
+    }
+
+    .sublue-promo__eyebrow {
+        min-height: 44px;
+        min-width: 139px;
+        border: 0;
+        box-shadow: inset 0 0 0 1px #0000001a;
+    }
+
+    .sublue-promo__title {
+        margin-block: 15px 10px;
+        font-size: clamp(18px, 6.4vw, 24px);
+        line-height: calc(26 / 24);
+        letter-spacing: normal;
+    }
+
+    .sublue-promo__title .sublue-promo__accent-start {
+        color: inherit;
+    }
+
+    .sublue-promo__title span:last-child {
+        white-space: nowrap;
+    }
+
+    .sublue-promo__line-break {
+        display: none;
+    }
+
+    .sublue-promo__lead {
+        margin-inline: auto;
+        max-width: 305px;
+        color: #1f1f1f;
+        font-size: 15px;
+        line-height: 20px;
+        letter-spacing: -.002em;
+    }
+
+    .sublue-promo__banner {
+        --banner-shade: linear-gradient(180deg, #00141f52, #00141f33 45%, #00141fde);
+        --banner-position: calc(68.42% + clamp(0px, (375px - 100vw) * .35, 34px)) bottom;
+        --banner-size: auto 136.43%;
+        display: flex;
+        align-items: flex-end;
+        min-height: 420px;
+        padding: 25px var(--hero-inset) 25.63px;
+        border-radius: 16px;
+    }
+
+    .sublue-promo__content {
+        width: 100%;
+        gap: 14px;
+    }
+
+    .sublue-promo__logo {
+        width: min(232px, 100%);
+    }
+
+    .sublue-promo__copy {
+        font-size: 14px;
+        line-height: 19px;
+    }
+
+    .sublue-promo__badge {
+        min-width: 70px;
+    }
+}
+
+@media (max-width: 310px) {
+    .sublue-promo__copy {
+        text-wrap: pretty;
+    }
+
+    .sublue-promo__copy-break {
+        display: none;
+    }
+}
+
+.sublue-equipment-card {
+    --card-shade: linear-gradient(90deg, #00141fd1, #00141f80 32.33%, #00141f05);
+    --card-photo-position: center 55.41%;
+    position: relative;
+    display: flex;
+    min-height: 376px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: clamp(16px, 3.125vw, 29px);
+    border-radius: 20px;
+    background:
+        var(--card-shade),
+        #00141f url("assets/sublue/equipment-card-underwater.png") var(--card-photo-position) / cover no-repeat;
+    color: var(--surface);
+}
+
+.sublue-equipment-card__title {
+    max-width: min(680px, calc(100% - 54px));
+    margin: 0;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 44px;
+    letter-spacing: -.015em;
+}
+
+.sublue-equipment-card__arrow {
+    position: absolute;
+    inset: 20px 20px auto auto;
+    width: 50px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--surface) url("assets/sublue/arrow-up-right-blue.svg") center / 90% no-repeat;
+    transition: transform .2s ease;
+}
+
+.sublue-equipment-card:focus-visible .sublue-equipment-card__arrow {
+    transform: rotate(45deg);
+}
+
+@media (hover: hover) {
+    .sublue-equipment-card:hover .sublue-equipment-card__arrow {
+        transform: rotate(45deg);
+    }
+}
+
+.sublue-equipment-card__description {
+    max-width: 660px;
+    margin: 0;
+    font-size: 18px;
+    line-height: 26px;
+}
+
+.sublue-equipment-card__description--mobile {
+    display: none;
+}
+
+@media (min-width: 1600px) {
+    .sublue-equipment-card {
+        aspect-ratio: 1400 / 376;
+    }
+}
+
+@media (max-width: 600px) {
+    .sublue-promo--equipment {
+        width: calc(100% - 20px);
+    }
+
+    .sublue-equipment-card {
+        --card-shade: linear-gradient(180deg, #00141f00, #00141f33 45%, #00141fd1);
+        --card-photo-position: calc(72% - clamp(0px, (375px - 100vw) * .18, 17px)) center;
+        min-height: 320px;
+        padding: 25px clamp(16px, 6.6667vw, 25px);
+        border-radius: 16px;
+    }
+
+    .sublue-equipment-card__title {
+        width: min(235px, calc(100% - 44px));
+        max-width: none;
+        font-size: clamp(18px, 6.4vw, 24px);
+        line-height: calc(26 / 24);
+        letter-spacing: normal;
+    }
+
+    .sublue-equipment-card__arrow {
+        inset: 15px 15px auto auto;
+        width: 44px;
+        background: url("assets/sublue/equipment-card-arrow-mobile.svg") center / contain no-repeat;
+    }
+
+    .sublue-equipment-card__description {
+        display: none;
+    }
+
+    .sublue-equipment-card__description--mobile {
+        display: block;
+        width: 100%;
+        font-size: 14px;
+        line-height: 19px;
     }
 }
