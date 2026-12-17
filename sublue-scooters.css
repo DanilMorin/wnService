@@ -10,6 +10,7 @@
     --white: #f8fbfd;
     --page-width: 1440px;
     --hero-inset: 50px;
+    --font7: "Sublue Hoves", "WNS Hoves", Manrope, sans-serif;
     --font8: "Sublue Hoves", Manrope, "Segoe UI", Arial, sans-serif;
 }
 
@@ -4483,7 +4484,7 @@ textarea:focus-visible {
 .sublue-promo {
     margin-inline: auto;
     padding-block: 19px 40px;
-    font-family: "Sublue Hoves", "WNS Hoves", Manrope, sans-serif;
+    font-family: var(--font7);
 }
 
 .sublue-promo__intro {
@@ -4499,7 +4500,7 @@ textarea:focus-visible {
     margin: 0;
     font-size: 14px;
     font-weight: 400;
-    line-height: 20px;
+    line-height: 143%;
 }
 
 .sublue-promo__eyebrow {
@@ -4516,10 +4517,10 @@ textarea:focus-visible {
 .sublue-promo__title {
     margin: 30px 0 28px;
     color: #1f1f1f;
-    font-size: clamp(26px, 4vw, 40px);
+    font-size: 40px;
     font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -.015em;
+    line-height: 110%;
+    letter-spacing: -.01em;
 }
 
 .sublue-promo__title span {
@@ -4560,6 +4561,7 @@ textarea:focus-visible {
     padding: 5px 10px;
     border-radius: 15px;
     background-color: #d9d9d980;
+    color: var(--surface);
     backdrop-filter: blur(6.45px);
 }
 
@@ -4574,8 +4576,10 @@ textarea:focus-visible {
 
 .sublue-promo__copy {
     margin: 0;
-    font-size: clamp(17px, 2vw, 20px);
-    line-height: 1.4;
+    color: var(--surface);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 140%;
 }
 
 .sublue-promo__link {
